@@ -14,7 +14,7 @@ import java.util.zip.ZipInputStream
 
 /**
  * Carrega a base embutida (assets/comparator.json) e os sprites
- * (assets/sprites.zip, 1.025 PNGs nomeados pelo nº da Dex).
+ * (assets/sprites.zip: 1.025 espécies + 289 formas).
  * Nada é baixado: o app não tem permissão de internet.
  */
 object Repositorio {
@@ -104,7 +104,8 @@ object Repositorio {
                 evolucao = f.optString("evol"),
                 setSingle = lerSet(f.getJSONObject("setSingle")),
                 setDuplas = lerSet(f.getJSONObject("setDuplas")),
-                ehForma = true
+                ehForma = true,
+                indiceForma = i
             )
         }
 
@@ -127,44 +128,53 @@ object Repositorio {
 }
 
 /**
- * Sprites embutidos: lê o zip uma vez (bytes por Dex) e decodifica sob
- * demanda, com cache de bitmaps. Formas reutilizam o sprite da espécie
- * base — a interface avisa isso quando acontece.
+ * Sprites embutidos: lê o zip uma vez (bytes por caminho) e
+ * decodifica sob demanda, com cache de bitmaps. A chave é o
+ * caminho completo ("sprites/0006.png" x "sprites/formas/003.png"):
+ * só pelo nome, a forma sobrescreveria a espécie de mesmo número.
+ * Forma sem sprite próprio (montarias 284–291) usa o da base.
  */
 object Sprites {
-    private var bytesPorDex: Map<Int, ByteArray>? = null
-    private val cache = LruCache<Int, ImageBitmap>(256)
+    private var bytesPorCaminho: Map<String, ByteArray>? = null
+    private val cache = LruCache<String, ImageBitmap>(256)
 
     @Synchronized
     fun preparar(context: Context) {
-        if (bytesPorDex != null) return
-        val mapa = HashMap<Int, ByteArray>(1100)
+        if (bytesPorCaminho != null) return
+        val mapa = HashMap<String, ByteArray>(1400)
         context.assets.open("sprites.zip").use { entrada ->
             ZipInputStream(entrada).use { zip ->
                 var item = zip.nextEntry
                 while (item != null) {
-                    val nome = item.name.substringAfterLast('/')
-                    if (!item.isDirectory && nome.endsWith(".png")) {
-                        val dex = nome.removeSuffix(".png").toIntOrNull()
-                        if (dex != null) mapa[dex] = zip.readBytes()
+                    if (!item.isDirectory && item.name.endsWith(".png")) {
+                        mapa[item.name] = zip.readBytes()
                     }
                     zip.closeEntry()
                     item = zip.nextEntry
                 }
             }
         }
-        bytesPorDex = mapa
+        bytesPorCaminho = mapa
     }
 
-    fun quantidade(): Int = bytesPorDex?.size ?: 0
+    fun quantidade(): Int = bytesPorCaminho?.size ?: 0
 
-    fun sprite(dex: Int): ImageBitmap? {
-        cache.get(dex)?.let { return it }
-        val bytes = bytesPorDex?.get(dex) ?: return null
+    fun sprite(dex: Int): ImageBitmap? =
+        spriteCaminho("sprites/%04d.png".format(dex))
+
+    fun spriteForma(indiceForma: Int, dex: Int): ImageBitmap? {
+        if (indiceForma < 0) return sprite(dex)
+        return spriteCaminho("sprites/formas/%03d.png".format(indiceForma))
+            ?: sprite(dex)
+    }
+
+    private fun spriteCaminho(caminho: String): ImageBitmap? {
+        cache.get(caminho)?.let { return it }
+        val bytes = bytesPorCaminho?.get(caminho) ?: return null
         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             ?: return null
         val imagem = bitmap.asImageBitmap()
-        cache.put(dex, imagem)
+        cache.put(caminho, imagem)
         return imagem
     }
 }
