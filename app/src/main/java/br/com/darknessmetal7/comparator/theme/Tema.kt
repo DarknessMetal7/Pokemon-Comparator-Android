@@ -13,7 +13,7 @@ val SuperficieAlta = Color(0xFF221743)
 val TextoClaro = Color(0xFFF3EFFF)
 val TextoSuave = Color(0xFFC9BCE8)
 val VerdeVencedor = Color(0xFF4ADE80)
-val VermelhoVitrine = Color(0xFFF87171)
+val VermelhoErro = Color(0xFFF87171)
 val Dourado = Color(0xFFFACC15)
 
 private val esquema = darkColorScheme(
@@ -29,7 +29,7 @@ private val esquema = darkColorScheme(
     surfaceVariant = SuperficieAlta,
     onSurfaceVariant = TextoSuave,
     outline = Color(0xFF4C3A7A),
-    error = VermelhoVitrine
+    error = VermelhoErro
 )
 
 @Composable
