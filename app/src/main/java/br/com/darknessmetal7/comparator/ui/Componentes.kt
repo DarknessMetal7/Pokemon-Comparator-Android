@@ -33,11 +33,12 @@ import br.com.darknessmetal7.comparator.domain.Tipos
 import br.com.darknessmetal7.comparator.model.Entrada
 import br.com.darknessmetal7.comparator.theme.Superficie
 import br.com.darknessmetal7.comparator.theme.TextoSuave
-import br.com.darknessmetal7.comparator.theme.VermelhoVitrine
 
 @Composable
 fun SpritePokemon(entrada: Entrada, tamanho: Dp, modifier: Modifier = Modifier) {
-    val imagem = remember(entrada.dex) { Sprites.sprite(entrada.dex) }
+    val imagem = remember(entrada.dex, entrada.indiceForma) {
+        Sprites.spriteForma(entrada.indiceForma, entrada.dex)
+    }
     Box(
         modifier = modifier
             .size(tamanho)
@@ -69,23 +70,6 @@ fun SeloTipo(tipo: Int, sufixo: String = "") {
         Text(
             text = Tipos.NOMES[tipo] + sufixo,
             color = Color.White,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
-@Composable
-fun SeloVitrine() {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(VermelhoVitrine.copy(alpha = 0.18f))
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-    ) {
-        Text(
-            text = "Só de vitrine",
-            color = VermelhoVitrine,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold
         )

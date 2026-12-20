@@ -64,7 +64,7 @@ fun TelaSobre(base: BaseDados, aoVoltar: () -> Unit) {
                 "Base embutida: $especies espécies, $formas formas e " +
                     "${Sprites.quantidade()} sprites, tudo dentro do APK. " +
                     "Espécies e formas de Gen 8/9 ficam marcadas como " +
-                    "“Só de vitrine”, porque não existem nos jogos de 3DS."
+                    "só para consulta, porque não existem nos jogos de 3DS."
             )
         }
         CartaoSecao("Fontes dos dados") {

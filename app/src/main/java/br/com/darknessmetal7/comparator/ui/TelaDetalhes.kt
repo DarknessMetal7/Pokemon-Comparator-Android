@@ -58,7 +58,9 @@ fun TelaDetalhes(
                 ) {
                     SpritePokemon(entrada, 128.dp)
                     if (entrada.ehForma) {
-                        TextoSuave("Sprite da espécie base (sem sprite próprio da forma)")
+                        if (entrada.indiceForma in 284..291) {
+                        TextoSuave("Sem sprite próprio desta forma: mostrando o da espécie base")
+                    }
                     }
                     Text(
                         "${numeroDex(entrada.dex)} · Gen ${entrada.geracao}" +
@@ -69,10 +71,9 @@ fun TelaDetalhes(
                     LinhaTipos(entrada)
                     if (entrada.somenteVitrine) {
                         Spacer(Modifier.height(4.dp))
-                        SeloVitrine()
                         TextoSuave(
                             "Gen 8/9: não existe nos jogos de 3DS; " +
-                                "aparece aqui só de vitrine."
+                                "aparece aqui só para consulta."
                         )
                     }
                     Spacer(Modifier.height(4.dp))
@@ -184,7 +185,6 @@ fun TelaDetalhes(
                                     color = TextoSuave
                                 )
                             }
-                            if (forma.somenteVitrine) SeloVitrine()
                         }
                     }
                 }

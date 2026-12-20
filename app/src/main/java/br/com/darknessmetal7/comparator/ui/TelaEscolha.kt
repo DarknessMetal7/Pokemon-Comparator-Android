@@ -103,7 +103,7 @@ fun TelaEscolha(
         }
         Text(
             "${resultados.size} resultado(s). Gen 8/9 e formas dessas gerações " +
-                "são só de vitrine (não existem nos jogos de 3DS).",
+                "são só para consulta (não existem nos jogos de 3DS).",
             style = MaterialTheme.typography.bodySmall,
             color = TextoSuave
         )
@@ -161,10 +161,6 @@ fun TelaEscolha(
                                 color = TextoSuave,
                                 textAlign = TextAlign.Center
                             )
-                            if (entrada.somenteVitrine) {
-                                Spacer(Modifier.height(4.dp))
-                                SeloVitrine()
-                            }
                         }
                     }
                 }

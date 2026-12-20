@@ -151,12 +151,8 @@ private fun CartaoLado(
             )
             Spacer(Modifier.height(4.dp))
             LinhaTipos(entrada)
-            if (entrada.somenteVitrine) {
-                Spacer(Modifier.height(4.dp))
-                SeloVitrine()
-            }
             if (entrada.ehForma) {
-                TextoSuave("Sprite da espécie base")
+                if (entrada.indiceForma in 284..291) TextoSuave("Sem sprite próprio desta forma: espécie base")
             }
             Spacer(Modifier.height(4.dp))
             Text(
