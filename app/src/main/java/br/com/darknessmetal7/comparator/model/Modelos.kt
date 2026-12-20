@@ -32,7 +32,9 @@ data class Entrada(
     val evolucao: String,
     val setSingle: SetRecomendado,
     val setDuplas: SetRecomendado,
-    val ehForma: Boolean
+    val ehForma: Boolean,
+    /** Índice global da forma (0–296) p/ sprite; -1 = espécie. */
+    val indiceForma: Int = -1
 ) {
     val totalStats: Int get() = stats.sum()
 
